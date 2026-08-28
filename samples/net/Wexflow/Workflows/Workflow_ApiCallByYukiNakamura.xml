@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow xmlns="urn:wexflow-schema" id="153" name="Workflow_ApiCallByYukiNakamura" description="Calls the Wexflow REST API to list workflows and logs the result. Created by Yuki Nakamura.">
+  <Settings>
+    <Setting name="launchType" value="trigger" />
+    <Setting name="enabled" value="true" />
+  </Settings>
+  <Tasks>
+    <Task id="1" name="Http" description="Calling Wexflow REST API: GET /search (list workflows)" enabled="true">
+      <Setting name="url" value="http://localhost:8000/search?s=" />
+    </Task>
+    <Task id="2" name="FilesMover" description="Moving API response file to ApiCall folder" enabled="true">
+      <Setting name="selectFiles" value="1" />
+      <Setting name="destFolder" value="C:\WexflowTesting\ApiCall\" />
+      <Setting name="overwrite" value="true" />
+    </Task>
+  </Tasks>
+</Workflow>

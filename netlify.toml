@@ -1,0 +1,17 @@
+# Netlify deployment config for the Wexflow admin panel (added for Yuki Nakamura).
+#
+# IMPORTANT: this only deploys the static admin panel UI. Wexflow.Server (the
+# workflow engine + REST API) is a long-running .NET process and CANNOT run on
+# Netlify. Deploy it separately (Docker image aelassas/wexflow, a VPS, Azure
+# App Service, etc. — see src/docker/) and point this panel at it by editing
+# src/admin/Wexflow.Admin/js/netlify-env.js before deploying, e.g.:
+#   window.WEXFLOW_API_URI = "https://your-wexflow-api.example.com/api/v1/";
+
+[build]
+  base = "src/admin/Wexflow.Admin"
+  publish = "."
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
